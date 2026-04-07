@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instituto Social Jefferson Coutto</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header id="main-header">
+      <nav class="container nav-wrapper">
+        <div class="logo">Belém Pará</div>
+        <ul class="nav-links">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <div id="particles-js"></div>
+      <div class="hero-content container">
+        <h1 class="reveal">
+          INSTITUTO SOCIAL JEFFERSON COUTTO<br />transformando vidas
+        </h1>
+        <p class="reveal">Apoio e desenvolvimento para a nossa comunidade.</p>
+        <a href="#sobre" class="btn reveal">Saiba Mais</a>
+      </div>
+    </section>
+
+    <main>
+      <section id="sobre" class="container reveal">
+        <h2>Quem Somos</h2>
+        <p>
+          O Instituto Social Jefferson Coutto é uma organização dedicada ao
+          bem-estar social, oferecendo suporte e oportunidades para aqueles que
+          mais precisam através de ações concretas.
+        </p>
+      </section>
+
+      <section id="projetos" class="bg-alt">
+        <div class="container">
+          <h2 class="reveal">Nossos Projetos</h2>
+          <div id="grid-projetos" class="grid"></div>
+        </div>
+      </section>
+
+      <section id="contato" class="container">
+        <h2 class="reveal">Contato</h2>
+        <form id="contactForm" class="reveal">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Seu Nome" required />
+            <input type="email" id="email" placeholder="Seu E-mail" required />
+          </div>
+          <textarea
+            id="message"
+            placeholder="Como podemos ajudar?"
+            required
+          ></textarea>
+          <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="waves-container">
+        <svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none">
+          <defs>
+            <path
+              id="wave"
+              d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+            />
+          </defs>
+          <g class="parallax">
+            <use href="#wave" x="48" y="0" fill="rgba(255,255,255,0.7" />
+            <use href="#wave" x="48" y="7" fill="#fff" />
+          </g>
+        </svg>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Instituto Social Jefferson Coutto.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+<li>
+  <a href="#doar" class="btn-doar" onclick="abrirModalDoacao()">Doar Agora</a>
+</li>
+
+<div id="modal-doacao" class="modal-service">
+  <div class="modal-content">
+    <span class="close" onclick="fecharModalDoacao()">&times;</span>
+    <h3>Contribua com o Instituto</h3>
+    <p>Escolha o valor da sua doação mensal ou única:</p>
+
+    <div class="opcoes-doacao">
+      <button class="valor-btn" onclick="processarDoacao(20)">R$ 20</button>
+      <button class="valor-btn" onclick="processarDoacao(50)">R$ 50</button>
+      <button class="valor-btn" onclick="processarDoacao(100)">R$ 100</button>
+    </div>
+
+    <div id="payment-element">
+      <p class="small">Pagamento processado de forma segura via SSL.</p>
+    </div>
+  </div>
+</div>
+<header id="main-header">
+  <nav class="container nav-wrapper">
+    <div class="logo">
+      <img src="logo.png" alt="Logo ISJC" id="logo-img" style="height: 50px" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Início</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li>
+        <a href="#doar" class="btn-doar" onclick="abrirModalDoacao()">Doar</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="social-sticky">
+  <a
+    href="https://instagram.com/seu_perfil"
+    target="_blank"
+    class="social-icon instagram"
+    ><i class="fab fa-instagram"></i
+  ></a>
+  <a
+    href="https://facebook.com/seu_perfil"
+    target="_blank"
+    class="social-icon facebook"
+    ><i class="fab fa-facebook-f"></i
+  ></a>
+  <a
+    href="https://wa.me/5591982167480"
+    target="_blank"
+    class="social-icon whatsapp"
+    ><i class="fab fa-whatsapp"></i
+  ></a>
+</div>
+
+<footer>
+  <div class="footer-content container">
+    <div class="social-links-footer">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <p>
+      &copy; 2026 Instituto Social Jefferson Coutto. Todos os direitos
+      reservados.
+    </p>
+  </div>
+</footer>
