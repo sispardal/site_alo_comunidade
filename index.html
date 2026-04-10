@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Instituto Social Jefferson Coutto</title>
+    <title>INSTITUTO AÇÃO PARÁ</title>
     <link rel="stylesheet" href="style.css" />
     <link
       rel="stylesheet"
@@ -11,14 +11,55 @@
     />
   </head>
   <body>
+    <div class="social-sticky">
+      <a
+        href="https://instagram.com/seu_perfil"
+        target="_blank"
+        class="social-icon instagram"
+        ><i class="fab fa-instagram"></i
+      ></a>
+      <a
+        href="https://facebook.com/seu_perfil"
+        target="_blank"
+        class="social-icon facebook"
+        ><i class="fab fa-facebook-f"></i
+      ></a>
+      <a
+        href="https://wa.me/5591982167480"
+        target="_blank"
+        class="social-icon whatsapp"
+        ><i class="fab fa-whatsapp"></i
+      ></a>
+    </div>
+
     <header id="main-header">
       <nav class="container nav-wrapper">
-        <div class="logo">Belém Pará</div>
+        <div class="logo">
+          <img
+            src="BELÉM PA.png"
+            alt="logo"
+            id="logo-img"
+            style="height: 125px"
+          />
+        </div>
+
+        <div class="menu-toggle" id="mobile-menu">
+          <i class="fas fa-bars"></i>
+        </div>
+
         <ul class="nav-links">
           <li><a href="#home">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li>
+            <a
+              href="javascript:void(0)"
+              class="btn-doar"
+              onclick="abrirModalDoacao()"
+              >Doar Agora</a
+            >
+          </li>
         </ul>
       </nav>
     </header>
@@ -26,10 +67,10 @@
     <section id="home" class="hero">
       <div id="particles-js"></div>
       <div class="hero-content container">
-        <h1 class="reveal">
-          INSTITUTO SOCIAL JEFFERSON COUTTO<br />transformando vidas
-        </h1>
-        <p class="reveal">Apoio e desenvolvimento para a nossa comunidade.</p>
+        <h1 class="reveal">INSTITUTO AÇÃO PARÁ<br />transformando vidas</h1>
+        <p class="reveal">
+          Apoio e desenvolvimento para a nossa comunidade em Belém.
+        </p>
         <a href="#sobre" class="btn reveal">Saiba Mais</a>
       </div>
     </section>
@@ -38,9 +79,9 @@
       <section id="sobre" class="container reveal">
         <h2>Quem Somos</h2>
         <p>
-          O Instituto Social Jefferson Coutto é uma organização dedicada ao
-          bem-estar social, oferecendo suporte e oportunidades para aqueles que
-          mais precisam através de ações concretas.
+          O Instituto Ação Pará é uma organização dedicada ao bem-estar social,
+          oferecendo suporte e oportunidades para aqueles que mais precisam
+          através de ações concretas.
         </p>
       </section>
 
@@ -78,88 +119,37 @@
             />
           </defs>
           <g class="parallax">
-            <use href="#wave" x="48" y="0" fill="rgba(255,255,255,0.7" />
+            <use href="#wave" x="48" y="0" fill="rgba(255,255,255,0.7)" />
             <use href="#wave" x="48" y="7" fill="#fff" />
           </g>
         </svg>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Instituto Social Jefferson Coutto.</p>
+      <div class="footer-content container">
+        <div class="social-links-footer">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p>&copy; 2026 Instituto Ação Pará. Todos os direitos reservados.</p>
       </div>
     </footer>
+
+    <div id="modal-doacao" class="modal-service">
+      <div class="modal-content">
+        <span class="close" onclick="fecharModalDoacao()">&times;</span>
+        <h3>Contribua com o Instituto</h3>
+        <p>Escolha o valor da sua doação:</p>
+        <div class="opcoes-doacao">
+          <button class="valor-btn" onclick="processarDoacao(20)">R$ 20</button>
+          <button class="valor-btn" onclick="processarDoacao(50)">R$ 50</button>
+          <button class="valor-btn" onclick="processarDoacao(100)">
+            R$ 100
+          </button>
+        </div>
+        <p class="small">Pagamento processado de forma segura.</p>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>
 </html>
-<li>
-  <a href="#doar" class="btn-doar" onclick="abrirModalDoacao()">Doar Agora</a>
-</li>
-
-<div id="modal-doacao" class="modal-service">
-  <div class="modal-content">
-    <span class="close" onclick="fecharModalDoacao()">&times;</span>
-    <h3>Contribua com o Instituto</h3>
-    <p>Escolha o valor da sua doação mensal ou única:</p>
-
-    <div class="opcoes-doacao">
-      <button class="valor-btn" onclick="processarDoacao(20)">R$ 20</button>
-      <button class="valor-btn" onclick="processarDoacao(50)">R$ 50</button>
-      <button class="valor-btn" onclick="processarDoacao(100)">R$ 100</button>
-    </div>
-
-    <div id="payment-element">
-      <p class="small">Pagamento processado de forma segura via SSL.</p>
-    </div>
-  </div>
-</div>
-<header id="main-header">
-  <nav class="container nav-wrapper">
-    <div class="logo">
-      <img src="logo.png" alt="Logo ISJC" id="logo-img" style="height: 50px" />
-    </div>
-    <ul class="nav-links">
-      <li><a href="#home">Início</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#projetos">Projetos</a></li>
-      <li>
-        <a href="#doar" class="btn-doar" onclick="abrirModalDoacao()">Doar</a>
-      </li>
-    </ul>
-  </nav>
-</header>
-
-<div class="social-sticky">
-  <a
-    href="https://instagram.com/seu_perfil"
-    target="_blank"
-    class="social-icon instagram"
-    ><i class="fab fa-instagram"></i
-  ></a>
-  <a
-    href="https://facebook.com/seu_perfil"
-    target="_blank"
-    class="social-icon facebook"
-    ><i class="fab fa-facebook-f"></i
-  ></a>
-  <a
-    href="https://wa.me/5591982167480"
-    target="_blank"
-    class="social-icon whatsapp"
-    ><i class="fab fa-whatsapp"></i
-  ></a>
-</div>
-
-<footer>
-  <div class="footer-content container">
-    <div class="social-links-footer">
-      <a href="#"><i class="fab fa-facebook"></i></a>
-      <a href="#"><i class="fab fa-instagram"></i></a>
-      <a href="#"><i class="fab fa-youtube"></i></a>
-      <a href="#"><i class="fab fa-linkedin"></i></a>
-    </div>
-    <p>
-      &copy; 2026 Instituto Social Jefferson Coutto. Todos os direitos
-      reservados.
-    </p>
-  </div>
-</footer>
