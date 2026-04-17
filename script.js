@@ -5,16 +5,20 @@ const dadosProjetos = [
     text: "Reforço escolar e cursos para jovens.",
   },
   {
-    icon: "fa-gavel",
-    title: "Cidadania",
-    text: "Assistência social e jurídica básica.",
+    icon: "fa-music",
+    title: "Cultura",
+    text: "Parceria com a Rádio Web Super Crystal.",
   },
   {
     icon: "fa-futbol",
     title: "Esporte",
     text: "Escolinhas gratuitas na comunidade.",
   },
-  { icon: "fa-heart", title: "Saúde", text: "Apoio psicológico e preventivo." },
+  {
+    icon: "fa-heart",
+    title: "Saúde",
+    text: "Parceria com Consultório Popular.",
+  },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {

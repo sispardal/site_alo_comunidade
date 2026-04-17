@@ -1,8 +1,8 @@
 :root {
-  --primary: #004488;
-  --secondary: #002d5a;
-  --accent: #ffcc00;
-  --light: #f0f4f8;
+  --primary: #88007f;
+  --secondary: #0f005a;
+  --accent: #f1e615;
+  --light: #d6daca;
   --white: #ffffff;
   --transition: all 0.3s ease;
 }
