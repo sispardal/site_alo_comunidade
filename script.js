@@ -22,62 +22,100 @@ const dadosProjetos = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Renderizar Projetos
-  const container = document.getElementById("grid-projetos");
-  if (container) {
-    container.innerHTML = dadosProjetos
-      .map(
-        (p) => `
-            <div class="card reveal">
-                <i class="fas ${p.icon}" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
-                <h3>${p.title}</h3>
-                <p>${p.text}</p>
-            </div>
-        `,
-      )
-      .join("");
-  }
+  renderProjetos();
+  initReveal();
+  initMenuMobile();
+  initHeaderScroll();
+  loadParticles();
+});
 
-  // 2. Animação de Scroll (Reveal) usando Intersection Observer
+/* =========================
+   1. PROJETOS
+========================= */
+function renderProjetos() {
+  const container = document.getElementById("grid-projetos");
+  if (!container) return;
+
+  container.innerHTML = dadosProjetos
+    .map(
+      (p) => `
+        <div class="card reveal">
+          <i class="fas ${p.icon}" style="font-size: 2rem; color: var(--primary); margin-bottom: 15px;"></i>
+          <h3>${p.title}</h3>
+          <p>${p.text}</p>
+        </div>
+      `
+    )
+    .join("");
+}
+
+/* =========================
+   2. ANIMAÇÃO (REVEAL)
+========================= */
+function initReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("active");
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          observer.unobserve(entry.target); // performance
+        }
       });
     },
-    { threshold: 0.1 },
+    { threshold: 0.15 }
   );
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-  // 3. Menu Mobile
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
+/* =========================
+   3. MENU MOBILE
+========================= */
+function initMenuMobile() {
   const menuToggle = document.getElementById("mobile-menu");
   const navLinks = document.querySelector(".nav-links");
-  if (menuToggle) {
-    menuToggle.onclick = () => {
-      navLinks.classList.toggle("active");
-      menuToggle.querySelector("i").classList.toggle("fa-bars");
-      menuToggle.querySelector("i").classList.toggle("fa-times");
-    };
-  }
 
-  // 4. Efeito Header e Logo no Scroll
-  window.onscroll = () => {
-    const header = document.getElementById("main-header");
-    const logo = document.getElementById("logo-img");
+  if (!menuToggle || !navLinks) return;
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+
+    const icon = menuToggle.querySelector("i");
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-times");
+  });
+}
+
+/* =========================
+   4. HEADER SCROLL (OTIMIZADO)
+========================= */
+function initHeaderScroll() {
+  const header = document.getElementById("main-header");
+  const logo = document.getElementById("logo-img");
+
+  if (!header || !logo) return;
+
+  window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
-      header.style.background = "rgba(0, 45, 90, 0.95)";
-      header.style.padding = "5px 0";
-      logo.style.height = "40px";
+      header.classList.add("scrolled");
+      logo.style.height = "45px";
     } else {
-      header.style.background = "var(--secondary)";
-      header.style.padding = "15px 0";
-      logo.style.height = "50px";
+      header.classList.remove("scrolled");
+      logo.style.height = "70px";
     }
-  };
+  });
+}
 
-  // 5. Partículas
+/* =========================
+   5. PARTICLES (CARREGAMENTO INTELIGENTE)
+========================= */
+function loadParticles() {
+  const hero = document.getElementById("particles-js");
+  if (!hero) return;
+
   const script = document.createElement("script");
   script.src = "https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js";
+
   script.onload = () => {
     particlesJS("particles-js", {
       particles: {
@@ -90,21 +128,32 @@ document.addEventListener("DOMContentLoaded", () => {
       },
     });
   };
-  document.head.appendChild(script);
-});
 
-// Funções do Modal (Globais para o onclick do HTML)
+  document.head.appendChild(script);
+}
+
+/* =========================
+   6. MODAL
+========================= */
 function abrirModalDoacao() {
   document.getElementById("modal-doacao").style.display = "block";
 }
+
 function fecharModalDoacao() {
   document.getElementById("modal-doacao").style.display = "none";
 }
-function processarDoacao(v) {
-  alert(`Obrigado! Redirecionando para o pagamento seguro de R$ ${v},00...`);
+
+function processarDoacao(valor) {
+  alert(`Obrigado! Redirecionando para pagamento de R$ ${valor},00...`);
   fecharModalDoacao();
 }
-window.onclick = (e) => {
-  const m = document.getElementById("modal-doacao");
-  if (e.target == m) fecharModalDoacao();
-};
+
+/* =========================
+   7. FECHAR MODAL AO CLICAR FORA
+========================= */
+window.addEventListener("click", (e) => {
+  const modal = document.getElementById("modal-doacao");
+  if (e.target === modal) {
+    fecharModalDoacao();
+  }
+});

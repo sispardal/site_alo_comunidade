@@ -1,51 +1,90 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
+    <!-- META ESSENCIAL -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a003d" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="Programa Alô Comunidade com André Guedes. Levando informação, cultura e fé para a população."
+    />
+    <meta
+      name="keywords"
+      content="Alô Comunidade, André Guedes, Belém, projetos sociais, evangelho"
+    />
+    <meta name="author" content="Programa Alô Comunidade" />
+
     <title>Programa Alô Comunidade</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="logo.png" />
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css" />
+
+    <!-- FONT AWESOME -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
+
+    <!-- PRELOAD (PERFORMANCE) -->
+    <link rel="preload" href="logo.png" as="image" />
   </head>
+
   <body>
-    <div class="social-sticky">
+    <!-- SOCIAL FIXO -->
+    <aside class="social-sticky">
       <a
         href="https://instagram.com/guedesandre05"
         target="_blank"
+        rel="noopener noreferrer"
         class="social-icon instagram"
-        ><i class="fab fa-instagram"></i
-      ></a>
+        aria-label="Instagram"
+      >
+        <i class="fab fa-instagram"></i>
+      </a>
+
       <a
-        href="https://facebook.com/André Guedes"
+        href="https://facebook.com"
         target="_blank"
+        rel="noopener noreferrer"
         class="social-icon facebook"
-        ><i class="fab fa-facebook-f"></i
-      ></a>
+        aria-label="Facebook"
+      >
+        <i class="fab fa-facebook-f"></i>
+      </a>
+
       <a
         href="https://wa.me/5591985090967"
         target="_blank"
+        rel="noopener noreferrer"
         class="social-icon whatsapp"
-        ><i class="fab fa-whatsapp"></i
-      ></a>
-    </div>
+        aria-label="WhatsApp"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </aside>
 
+    <!-- HEADER -->
     <header id="main-header">
       <nav class="container nav-wrapper">
         <div class="logo">
           <img
             src="logo.png"
-            alt="O Amigo da Comunidade"
+            alt="Programa Alô Comunidade"
             id="logo-img"
-            style="height: 100px"
+            loading="lazy"
+            height="80"
           />
         </div>
 
-        <div class="menu-toggle" id="mobile-menu">
+        <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menu">
           <i class="fas fa-bars"></i>
-        </div>
+        </button>
 
         <ul class="nav-links">
           <li><a href="#home">Início</a></li>
@@ -53,40 +92,45 @@
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#contato">Contato</a></li>
           <li>
-            <a
-              href="javascript:void(0)"
-              class="btn-doar"
-              onclick="abrirModalDoacao()"
-              >Doar Agora</a
-            >
+            <button class="btn-doar" onclick="abrirModalDoacao()">
+              Doar Agora
+            </button>
           </li>
         </ul>
       </nav>
     </header>
 
+    <!-- HERO -->
     <section id="home" class="hero">
       <div id="particles-js"></div>
+
       <div class="hero-content container">
-        <h1 class="reveal">PROGRAMA ALÔ COMUNIDADE<br />Com André Guedes</h1>
+        <h1 class="reveal">
+          PROGRAMA ALÔ COMUNIDADE<br />
+          <span>Com André Guedes</span>
+        </h1>
+
         <p class="reveal">
           O Amigo da Comunidade em Belém, no Pará e no Brasil.
         </p>
+
         <a href="#sobre" class="btn reveal">Saiba Mais</a>
       </div>
     </section>
 
+    <!-- MAIN -->
     <main>
+      <!-- SOBRE -->
       <section id="sobre" class="container reveal">
         <h2>Quem Somos</h2>
         <p>
           O Programa Alô Comunidade é um meio de comunicação dedicado ao povo,
-          oferecendo entretenimento e levando educação e cultura, e o mais
-          importante anunciando o evangelho para todo o ser humano que precisa
-          ouvir a palavra de Deus, através dos ensinamentos do Nosso Senhor
-          Jesus Cristo.
+          levando entretenimento, educação, cultura e o evangelho de Jesus
+          Cristo para todos os povos.
         </p>
       </section>
 
+      <!-- PROJETOS -->
       <section id="projetos" class="bg-alt">
         <div class="container">
           <h2 class="reveal">Nossos Projetos</h2>
@@ -94,23 +138,28 @@
         </div>
       </section>
 
+      <!-- CONTATO -->
       <section id="contato" class="container">
         <h2 class="reveal">Contato</h2>
+
         <form id="contactForm" class="reveal">
           <div class="form-group">
             <input type="text" id="name" placeholder="Seu Nome" required />
             <input type="email" id="email" placeholder="Seu E-mail" required />
           </div>
+
           <textarea
             id="message"
             placeholder="Como podemos ajudar?"
             required
           ></textarea>
+
           <button type="submit" class="btn">Enviar Mensagem</button>
         </form>
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
       <div class="waves-container">
         <svg class="waves" viewBox="0 24 150 28" preserveAspectRatio="none">
@@ -126,23 +175,28 @@
           </g>
         </svg>
       </div>
+
       <div class="footer-content container">
         <div class="social-links-footer">
           <a href="#"><i class="fab fa-instagram"></i></a>
           <a href="#"><i class="fab fa-facebook-f"></i></a>
           <a href="#"><i class="fab fa-whatsapp"></i></a>
         </div>
+
         <p>
           &copy; 2026 Programa Alô Comunidade. Todos os direitos reservados.
         </p>
       </div>
     </footer>
 
+    <!-- MODAL -->
     <div id="modal-doacao" class="modal-service">
       <div class="modal-content">
-        <span class="close" onclick="fecharModalDoacao()">&times;</span>
+        <button class="close" onclick="fecharModalDoacao()">&times;</button>
+
         <h3>Contribua com o Alô Comunidade</h3>
         <p>Escolha o valor da sua doação:</p>
+
         <div class="opcoes-doacao">
           <button class="valor-btn" onclick="processarDoacao(20)">R$ 20</button>
           <button class="valor-btn" onclick="processarDoacao(50)">R$ 50</button>
@@ -150,10 +204,12 @@
             R$ 100
           </button>
         </div>
-        <p class="small">Pagamento processado de forma segura.</p>
+
+        <p class="small">Pagamento seguro.</p>
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- JS -->
+    <script src="script.js" defer></script>
   </body>
 </html>
