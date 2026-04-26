@@ -199,7 +199,7 @@ textarea:focus {
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   transition: var(--transition);
 }
 
@@ -389,10 +389,6 @@ footer {
 
   .form-group {
     flex-direction: column;
-  }
-
-  .social-sticky {
-    display: none;
   }
 
   .hero h1 {
